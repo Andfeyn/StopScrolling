@@ -14,7 +14,7 @@ git init
 git add .
 git commit -m "Initial release: Stop Scrolling 1.0.0"
 git branch -M main
-git remote add origin git@github.com:<USER>/<REPO>.git
+git remote add origin git@github.com:Andfeyn/StopScrolling.git
 git push -u origin main
 ```
 
