@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stop Scrolling</string>
+    <string name="app_tagline">LESS SCROLLING · MORE LIVING</string>
+    <string name="privacy_short">Всё остаётся на устройстве</string>
+
+    <string name="status_off">Защита выключена</string>
+    <string name="status_off_sub">Нажмите на кнопку, чтобы остановить бесконечную прокрутку</string>
+    <string name="status_on">Защита включена</string>
+    <string name="status_on_sub">TikTok и Shorts под контролем</string>
+    <string name="status_partial">Защита работает не полностью</string>
+    <string name="status_partial_sub">Включите доступ к экрану</string>
+
+    <string name="protection_on">Защита активна</string>
+    <string name="protection_off">Защита выключена</string>
+    <string name="protection_partial">Нет доступа</string>
+
+    <string name="tiktok">TikTok</string>
+    <string name="tiktok_sub">Приложение</string>
+    <string name="tiktok_blocked">Заблокирован</string>
+    <string name="tiktok_available">Доступен</string>
+    <string name="tiktok_unprotected">Не защищён</string>
+
+    <string name="shorts">YouTube Shorts</string>
+    <string name="shorts_sub">В YouTube</string>
+    <string name="shorts_blocked">Заблокированы</string>
+    <string name="shorts_available">Доступны</string>
+    <string name="shorts_unprotected">Не защищены</string>
+
+    <string name="settings">Настройки</string>
+    <string name="setup">Настроить</string>
+    <string name="close">Закрыть</string>
+    <string name="back">Назад</string>
+    <string name="later">Позже</string>
+    <string name="continue_label">Продолжить</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="allow">Разрешить</string>
+    <string name="enable">Включить</string>
+    <string name="refresh">Обновить</string>
+    <string name="on">Включено</string>
+    <string name="off">Выключено</string>
+    <string name="active">Активен</string>
+    <string name="inactive">Не активен</string>
+    <string name="allowed">Разрешены</string>
+    <string name="denied">Отключены</string>
+    <string name="check">Проверить</string>
+    <string name="version">Версия %1$s</string>
+
+    <string name="warning_accessibility">Нет доступа к экрану — TikTok и Shorts не блокируются. Включите разрешение, чтобы защита заработала.</string>
+
+    <string name="onboarding_title">Меньше скроллинга.\nБольше жизни.</string>
+    <string name="onboarding_body">Stop Scrolling блокирует TikTok и YouTube Shorts, оставляя обычный YouTube. Приложение не использует VPN и не меняет ваше подключение, поэтому YouTube продолжит работать через ваш VPN.</string>
+    <string name="onboarding_permissions">Для защиты нужно одно разрешение:\n\n• Доступ к экрану — чтобы замечать открытые TikTok и Shorts и сразу возвращать вас к обычному YouTube.\n\nОно не даёт доступа к паролям, сообщениям или личным файлам.</string>
+    <string name="onboarding_setup">Настроить защиту</string>
+    <string name="onboarding_skip">Позже</string>
+
+    <string name="accessibility_name">Доступ к экрану</string>
+    <string name="accessibility_short">Распознаёт открытые TikTok и Shorts</string>
+    <string name="accessibility_description">Доступ к экрану нужен, чтобы замечать, когда открывается TikTok или YouTube Shorts, и возвращать вас к обычному YouTube. Приложение не читает пароли, сообщения и не сохраняет содержимое экрана.</string>
+    <string name="accessibility_instruction">1. Откройте «Настройки» → «Специальные возможности».\n2. Найдите в списке Stop Scrolling.\n3. Включите переключатель Stop Scrolling.\n\nЕсли Android показывает «Ограниченные настройки», откройте «О приложении» → «Разрешить ограниченные настройки» и повторите.\n\nНа разных телефонах раздел может называться «Спец. возможности», «Доступность» или «Accessibility».</string>
+    <string name="accessibility_missing">Без этого разрешения TikTok и Shorts не блокируются.</string>
+    <string name="accessibility_enabled">Доступ к экрану включён</string>
+
+    <string name="section_permissions">Разрешение</string>
+    <string name="section_blocked">Что блокируется</string>
+    <string name="section_why_no_vpn">Почему без VPN</string>
+    <string name="section_how">Как это работает</string>
+    <string name="section_privacy">Конфиденциальность</string>
+    <string name="blocked_tiktok_detail">Приложение, сайт и внешние ссылки</string>
+    <string name="blocked_shorts_detail">В приложении YouTube и в браузере</string>
+    <string name="blocked_youtube">Обычный YouTube</string>
+    <string name="blocked_youtube_detail">Видео, поиск и подписки остаются доступны</string>
+    <string name="why_no_vpn_text">Stop Scrolling не использует VPN и не заменяет ваше подключение. Если вы пользуетесь VPN для доступа к YouTube, он продолжит работать. Защита строится только на службе доступности Android.</string>
+    <string name="how_text">Служба доступности распознаёт открытие TikTok или Shorts и сразу возвращает вас на главный экран или на обычный YouTube. Сеть не перехватывается, поэтому ваш VPN, YouTube и остальные приложения работают как раньше.</string>
+    <string name="privacy_text">Никаких аккаунтов, аналитики и облака. Настройки хранятся только на этом устройстве. Приложение не имеет доступа к истории браузера и не записывает экран.</string>
+    <string name="limitations_title">Честные ограничения</string>
+    <string name="limitations_text">• Android не позволяет приложению удалить вкладку Shorts из YouTube. Вместо этого Stop Scrolling замечает открытие Shorts и открывает обычный YouTube.\n\n• В браузере защита работает, пока адрес страницы доступен службе доступности. Если браузер скрывает адресную строку, Shorts может открыться. TikTok в официальном приложении блокируется независимо от браузера.\n\n• Приложение сознательно не использует локальный VPN: он занял бы системный VPN-слот, отключил ваш VPN и сломал бы YouTube в странах, где он без VPN не работает.\n\n• Некоторые производители агрессивно останавливают службы. Если защита пропала, откройте приложение: оно покажет статус и предложит включить доступ заново.</string>
+
+    <string name="dialog_accessibility_title">Включите доступ к экрану</string>
+    <string name="dialog_accessibility_message">Это нужно, чтобы замечать TikTok и Shorts и автоматически возвращать вас на обычный YouTube. Приложение не читает пароли и не записывает экран.</string>
+    <string name="dialog_enable_partial">Защита включена частично. Включите доступ к экрану, чтобы блокировать TikTok и Shorts.</string>
+    <string name="dialog_disable_title">Выключить защиту?</string>
+    <string name="dialog_disable_message">TikTok и Shorts снова станут доступны. Вы сможете включить защиту в любой момент.</string>
+    <string name="disable">Выключить</string>
+
+    <string name="snack_enabled">Защита включена</string>
+    <string name="snack_disabled">Защита выключена</string>
+    <string name="snack_accessibility_settings">Найдите Stop Scrolling и включите его</string>
+    <string name="settings_enable_after_permission">После включения доступа вернитесь и включите защиту</string>
+
+    <string name="overlay_tiktok_title">TikTok ограничен</string>
+    <string name="overlay_tiktok_message">Stop Scrolling не даёт бесконечной ленте забрать ваше время. Вернитесь к тому, что важно.</string>
+    <string name="overlay_shorts_title">Shorts ограничены</string>
+    <string name="overlay_shorts_message">Короткие видео отключены. Обычный YouTube остаётся доступен.</string>
+    <string name="overlay_go_home">На главный экран</string>
+    <string name="overlay_open_settings">Настройки защиты</string>
+    <string name="overlay_auto_home">Через несколько секунд откроется главный экран</string>
+
+    <string name="toast_shorts_redirect">Shorts ограничены. Открываю обычный YouTube…</string>
+    <string name="toast_shorts_failed">Не удалось открыть YouTube. Откройте его вручную.</string>
+    <string name="toast_tiktok_blocked">TikTok заблокирован</string>
+    <string name="toast_browser_unavailable">Не удалось открыть браузер</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="status_summary_on">Защита включена и работает в фоне</string>
+    <string name="status_summary_partial">Защита работает не полностью</string>
+    <string name="status_summary_off">Защита выключена</string>
+    <string name="settings_turn_on">Включить защиту</string>
+    <string name="settings_turn_off">Выключить защиту</string>
+    <string name="settings_protection_hint">Главный экран → большая кнопка</string>
+
+    <string name="version_label">Stop Scrolling %1$s</string>
+    <string name="built_locally">Сделано для внимания, а не для алгоритма.</string>
+    <string name="accessibility_service_description">Stop Scrolling распознаёт открытие TikTok и YouTube Shorts и возвращает вас к обычному YouTube. Служба не читает пароли и не сохраняет содержимое экрана.</string>
+
+    <string name="state_on_short">ВКЛ</string>
+    <string name="state_off_short">ВЫКЛ</string>
+    <string name="state_no_short">НЕТ</string>
+    <string name="button_on_description">Защита включена. Нажмите, чтобы выключить</string>
+    <string name="button_off_description">Защита выключена. Нажмите, чтобы включить</string>
+    <string name="button_busy_description">Запуск защиты</string>
+    <string name="status_icon">Статус</string>
+</resources>
+

@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag, e.g. v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37.0 build-tools;36.0.0 platform-tools"
+
+      - name: Make Gradle wrapper executable
+        working-directory: Android/StopScrolling
+        run: chmod +x gradlew
+
+      - name: Build release APK
+        working-directory: Android/StopScrolling
+        run: ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Verify permission surface
+        working-directory: Android/StopScrolling
+        run: |
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)"
+          PERMISSIONS="$("$AAPT" dump permissions app/build/outputs/apk/release/app-release.apk)"
+          echo "$PERMISSIONS"
+          if echo "$PERMISSIONS" | grep -E 'INTERNET|BIND_VPN_SERVICE|FOREGROUND_SERVICE|POST_NOTIFICATIONS'; then
+            echo "A network/foreground/VPN permission leaked into the APK"
+            exit 1
+          fi
+
+      - name: Create checksum
+        working-directory: Android/StopScrolling/app/build/outputs/apk/release
+        run: sha256sum app-release.apk > app-release.apk.sha256
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: Stop Scrolling ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            Android/StopScrolling/app/build/outputs/apk/release/app-release.apk
+            Android/StopScrolling/app/build/outputs/apk/release/app-release.apk.sha256
+          fail_on_unmatched_files: true

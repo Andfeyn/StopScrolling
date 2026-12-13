@@ -1,0 +1,77 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37.0 build-tools;36.0.0 platform-tools"
+
+      - name: Make Gradle wrapper executable
+        working-directory: Android/StopScrolling
+        run: chmod +x gradlew
+
+      - name: Unit tests
+        working-directory: Android/StopScrolling
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      - name: Lint
+        working-directory: Android/StopScrolling
+        run: ./gradlew --no-daemon :app:lintDebug
+
+      - name: Assemble debug and release
+        working-directory: Android/StopScrolling
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleRelease
+
+      - name: Verify permission surface
+        working-directory: Android/StopScrolling
+        run: |
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)"
+          PERMISSIONS="$("$AAPT" dump permissions app/build/outputs/apk/release/app-release.apk)"
+          echo "$PERMISSIONS"
+          if echo "$PERMISSIONS" | grep -E 'INTERNET|BIND_VPN_SERVICE|FOREGROUND_SERVICE|POST_NOTIFICATIONS'; then
+            echo "A network/foreground/VPN permission leaked into the APK"
+            exit 1
+          fi
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StopScrolling-debug
+          path: Android/StopScrolling/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StopScrolling-release
+          path: Android/StopScrolling/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

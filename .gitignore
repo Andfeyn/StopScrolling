@@ -1,0 +1,50 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Local SDK and signing configuration
+local.properties
+!local.properties.example
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+release.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and generated reports
+*.log
+lint-results*
+/app/lint-baseline.xml
+
+# APKs outside the release folder
+*.apk
+*.aab
+*.apk.idsig
+!dist/*.apk
+!dist/**/*.apk
+
+# Keystores and secrets must never be committed
+secrets/
+.env
+.env.*
+
+# Office/Word lock files
+~$*

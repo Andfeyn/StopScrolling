@@ -1,0 +1,41 @@
+name: Feature request
+description: Идея, которая сохраняет локальную и лёгкую архитектуру
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Важно: проект намеренно не использует VPN, root, сеть и аналитику.
+        Идеи, требующие занять системный VPN-слот, будут отклонены.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решает идея?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы и ограничения Android
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Ограничения проекта
+      options:
+        - label: Решение не требует root или скрытых API
+          required: true
+        - label: Решение не требует локального VPN и не ломает VPN пользователя
+          required: true
+        - label: Решение не требует разрешения INTERNET и аналитики
+          required: true

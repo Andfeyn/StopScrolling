@@ -1,0 +1,13 @@
+# Copy this file to local.properties and set the path to your Android SDK.
+#
+# Windows:
+# sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
+#
+# macOS:
+# sdk.dir=/Users/<you>/Library/Android/sdk
+#
+# Linux:
+# sdk.dir=/home/<you>/Android/Sdk
+#
+# Android Studio normally creates local.properties automatically.
+# Do not commit local.properties; it is machine-specific.
