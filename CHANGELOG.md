@@ -29,6 +29,11 @@
 - Приложение больше не запрашивает `INTERNET`, VPN, foreground service или
   notification permissions.
 
+### Acknowledgements
+
+- Initial implementation, testing and documentation were created with
+  assistance from **DeepSeek**.
+
 ### Known limitations
 
 - Нет блокировки TikTok на уровне DNS.
