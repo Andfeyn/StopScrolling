@@ -21,12 +21,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
@@ -56,9 +56,15 @@ jobs:
             exit 1
           fi
 
-      - name: Create checksum
+      - name: Prepare release assets
         working-directory: Android/StopScrolling/app/build/outputs/apk/release
-        run: sha256sum app-release.apk > app-release.apk.sha256
+        run: |
+          VERSION="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          ASSET="StopScrolling-${VERSION}.apk"
+          cp app-release.apk "$ASSET"
+          sha256sum "$ASSET" > "$ASSET.sha256"
+          echo "Prepared $ASSET"
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
@@ -67,6 +73,6 @@ jobs:
           name: Stop Scrolling ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           generate_release_notes: true
           files: |
-            Android/StopScrolling/app/build/outputs/apk/release/app-release.apk
-            Android/StopScrolling/app/build/outputs/apk/release/app-release.apk.sha256
+            Android/StopScrolling/app/build/outputs/apk/release/StopScrolling-*.apk
+            Android/StopScrolling/app/build/outputs/apk/release/StopScrolling-*.apk.sha256
           fail_on_unmatched_files: true
