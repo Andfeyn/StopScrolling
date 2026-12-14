@@ -105,7 +105,7 @@ Yandex Browser, Vivaldi, Chromium и ряд других. Адрес читае�
 (1,40 МБ, release-сборка, подпись debug-ключом для установки без Play Store).
 Также доступен в [GitHub Releases](https://github.com/Andfeyn/StopScrolling/releases/latest).
 
-SHA-256: `D586420136BA622AB8859D9062D7BFFB43BEAC97C1F4B57EC721C5C47FBEA272`
+SHA-256: `A5C11C18F3A19EEFB11938A3432EFFE05D7E28B4236CE39DF5E3F7A0576ADEDF`
 (файл [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt))
 
 ```bash
