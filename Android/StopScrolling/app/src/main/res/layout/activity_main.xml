@@ -74,23 +74,44 @@
                 app:layout_constraintTop_toTopOf="@id/wordmark"
                 app:rippleColor="@color/accent_soft" />
 
-            <FrameLayout
-                android:id="@+id/buttonContainer"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/launchRow"
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_marginTop="44dp"
-                app:layout_constraintDimensionRatio="1:1"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tagline"
-                app:layout_constraintWidth_max="300dp"
-                app:layout_constraintWidth_percent="0.70">
+                app:layout_constraintWidth_max="420dp"
+                app:layout_constraintWidth_percent="0.96">
 
-                <com.stopscrolling.ui.ProtectionButtonView
-                    android:id="@+id/protectionButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
-            </FrameLayout>
+                <FrameLayout
+                    android:id="@+id/buttonContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toStartOf="@id/optimizerToggle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_max="280dp"
+                    app:layout_constraintWidth_percent="0.69">
+
+                    <com.stopscrolling.ui.ProtectionButtonView
+                        android:id="@+id/protectionButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                </FrameLayout>
+
+                <com.stopscrolling.ui.OptimizerToggleView
+                    android:id="@+id/optimizerToggle"
+                    android:layout_width="68dp"
+                    android:layout_height="200dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/statusTitle"
@@ -102,7 +123,7 @@
                 android:text="@string/status_off"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/buttonContainer" />
+                app:layout_constraintTop_toBottomOf="@id/launchRow" />
 
             <TextView
                 android:id="@+id/statusSubtitle"

@@ -8,6 +8,7 @@
     <string name="status_off_sub">Нажмите на кнопку, чтобы остановить бесконечную прокрутку</string>
     <string name="status_on">Защита включена</string>
     <string name="status_on_sub">TikTok и Shorts под контролем</string>
+    <string name="status_on_full_sub">TikTok, Shorts, YouTube и рекомендации Google отключены</string>
     <string name="status_partial">Защита работает не полностью</string>
     <string name="status_partial_sub">Включите доступ к экрану</string>
 
@@ -91,6 +92,8 @@
 
     <string name="overlay_tiktok_title">TikTok ограничен</string>
     <string name="overlay_tiktok_message">Stop Scrolling не даёт бесконечной ленте забрать ваше время. Вернитесь к тому, что важно.</string>
+    <string name="overlay_full_title">FULL OPTIMIZER</string>
+    <string name="overlay_full_message">YouTube и рекомендации Google отключены. Вернитесь к тому, что важно.</string>
     <string name="overlay_shorts_title">Shorts ограничены</string>
     <string name="overlay_shorts_message">Короткие видео отключены. Обычный YouTube остаётся доступен.</string>
     <string name="overlay_go_home">На главный экран</string>
@@ -107,6 +110,14 @@
     <string name="block_message_sub">Показывать объяснение, когда TikTok или Shorts закрываются</string>
     <string name="block_message_enabled">Сообщение включено</string>
     <string name="block_message_disabled">Сообщение выключено — блокировка без объяснения</string>
+    <string name="optimizer_label_full">FULL</string>
+    <string name="optimizer_label_optimizer">OPTIMIZER</string>
+    <string name="optimizer_description_on">FULL OPTIMIZER включён. YouTube и рекомендации Google заблокированы. Нажмите, чтобы выключить</string>
+    <string name="optimizer_description_off">FULL OPTIMIZER выключен. Нажмите, чтобы блокировать YouTube и рекомендации Google</string>
+    <string name="optimizer_description_unavailable">FULL OPTIMIZER доступен после включения защиты</string>
+    <string name="optimizer_enabled">FULL OPTIMIZER включён: YouTube и рекомендации Google заблокированы</string>
+    <string name="optimizer_disabled">FULL OPTIMIZER выключен</string>
+    <string name="optimizer_requires_protection">Сначала включите защиту</string>
     <string name="status_summary_on">Защита включена и работает в фоне</string>
     <string name="status_summary_partial">Защита работает не полностью</string>
     <string name="status_summary_off">Защита выключена</string>

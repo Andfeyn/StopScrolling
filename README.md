@@ -28,7 +28,22 @@ Android-приложение, которое убирает TikTok и YouTube Sh
 - Тёмная/светлая тема, адаптивная вёрстка, работа на небольших экранах.
 - Настройка «Сообщение при блокировке»: можно отключить объяснение и тосты,
   чтобы TikTok и Shorts закрывались сразу и молча.
+- Вертикальный переключатель **FULL OPTIMIZER** рядом с главной кнопкой:
+  полностью блокирует YouTube (приложение и сайт) и ленту рекомендаций Google
+  Discover. При выключенном FULL OPTIMIZER YouTube снова работает, а Shorts
+  продолжают блокироваться, если основная защита включена.
 - Ноль сетевых разрешений: приложение вообще не имеет доступа в интернет.
+
+## Что нового в 1.2
+
+- Добавлен вертикальный переключатель **FULL OPTIMIZER** справа от кнопки
+  запуска; кнопка немного сдвинута влево.
+- FULL OPTIMIZER блокирует YouTube полностью — как TikTok — и отключает
+  рекомендации Google Discover (свайп вправо на главном экране).
+- При выключенном FULL OPTIMIZER YouTube снова доступен; Shorts блокируются,
+  только если включена основная защита.
+- FULL OPTIMIZER сбрасывается при выключении основной защиты, чтобы YouTube
+  не остался заблокированным неожиданно.
 
 ## Что нового в 1.1
 
@@ -40,6 +55,10 @@ Android-приложение, которое убирает TikTok и YouTube Sh
 | Тёмная тема | Светлая тема |
 |---|---|
 | ![Тёмная тема](Android/StopScrolling/docs/screenshots/main-dark.png) | ![Светлая тема](Android/StopScrolling/docs/screenshots/main-light.png) |
+
+| FULL OPTIMIZER | Настройки |
+|---|---|
+| ![FULL OPTIMIZER](Android/StopScrolling/docs/screenshots/full-optimizer.png) | ![Настройки](Android/StopScrolling/docs/screenshots/settings.png) |
 
 | Частичная защита |
 |---|
@@ -88,6 +107,24 @@ TikTok/Shorts при этом работает.
    picture-in-picture и остаётся висеть поверх экрана.
 3. Повторные срабатывания ограничены таймером, поэтому циклов нет.
 
+### FULL OPTIMIZER
+
+Вертикальный переключатель справа от главной кнопки — дополнительный,
+более строгий режим. Он работает только при включённой основной защите.
+
+- **Включён:** любое открытие YouTube (приложение или сайт в браузере) сразу
+  закрывается, как TikTok. Свайп вправо на главном экране к ленте Google
+  Discover возвращает на обычный главный экран.
+- **Выключен:** YouTube снова работает. Shorts при этом продолжает
+  блокироваться, если основная защита включена.
+- Выключение основной защиты сбрасывает FULL OPTIMIZER.
+
+Google Discover определяется по уникальному ID
+`com.google.android.googlequicksearchbox:id/googleapp_discover_recycler_view`,
+поэтому блокируется именно лента рекомендаций, а не приложение Google целиком.
+Если встроенное сообщение выключено в настройках, FULL OPTIMIZER тоже
+срабатывает молча.
+
 ### Браузеры
 
 Поддерживаются Chrome, Firefox, Samsung Internet, Edge, Brave, Opera, DuckDuckGo,
@@ -101,15 +138,15 @@ Yandex Browser, Vivaldi, Chromium и ряд других. Адрес читае�
 
 ## Скачать
 
-Готовый APK: [`dist/StopScrolling-1.1.apk`](dist/StopScrolling-1.1.apk)
-(1,40 МБ, release-сборка, подпись debug-ключом для установки без Play Store).
+Готовый APK: [`dist/StopScrolling-1.2.apk`](dist/StopScrolling-1.2.apk)
+(1,41 МБ, release-сборка, подпись debug-ключом для установки без Play Store).
 Также доступен в [GitHub Releases](https://github.com/Andfeyn/StopScrolling/releases/latest).
 
-SHA-256: `A5C11C18F3A19EEFB11938A3432EFFE05D7E28B4236CE39DF5E3F7A0576ADEDF`
+SHA-256: `A717A358FA0153C62152309951D857092B950160B9EF82E8F23EE223A8219270`
 (файл [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt))
 
 ```bash
-adb install -r dist/StopScrolling-1.1.apk
+adb install -r dist/StopScrolling-1.2.apk
 ```
 
 1. Откройте Stop Scrolling.
@@ -192,7 +229,11 @@ YouTube 21.49.127, TikTok 47.4.3, Chrome 158, активный сторонни�
 | 10 | Фоновая работа | ✅ Событийная служба, 0 % CPU в простое, без wakelock |
 | 11 | Память | ✅ ≈44 МБ PSS в простое после сворачивания |
 | 12 | Сторонний VPN | ✅ YouTube работает, локальный VPN приложения отсутствует |
-| 13 | Тихая блокировка | ✅ Переключатель добавлен; сборка и lint проходят |
+| 13 | Тихая блокировка | ✅ Проверено на устройстве: без сообщения и тоста |
+| 14 | FULL OPTIMIZER и YouTube | ✅ Приложение и сайт полностью блокируются, как TikTok |
+| 15 | FULL OPTIMIZER и Google Discover | ✅ Свайп вправо возвращает на главный экран |
+| 16 | FULL OPTIMIZER выключен | ✅ YouTube работает, Shorts блокируются, Discover работает |
+| 17 | Сброс FULL OPTIMIZER | ✅ Выключение основной защиты сбрасывает оптимизатор |
 
 Подробные логи и методика: [`Android/StopScrolling/docs/TESTING.md`](Android/StopScrolling/docs/TESTING.md).
 
@@ -205,6 +246,10 @@ YouTube 21.49.127, TikTok 47.4.3, Chrome 158, активный сторонни�
 - **Внутренние ID YouTube.** Приложение использует публично наблюдаемые ID
   представлений, а не скрытые API. В будущих версиях YouTube они могут
   измениться; предусмотрен резервный набор ID и проверка полноэкранного плеера.
+- **FULL OPTIMIZER и Discover.** Блокировка ленты Google Discover опирается на
+  ID `googleapp_discover_recycler_view` и список известных лаунчеров. На
+  нестандартной прошивке без Google Discover этот раздел не затрагивается.
+  YouTube полностью блокируется только при включённой основной защите.
 - **Вкладку Shorts нельзя удалить.** Android и YouTube не дают приложению менять
   интерфейс YouTube. Ближайший рабочий вариант — автоматический возврат на
   главную, он и реализован.
@@ -235,12 +280,14 @@ YouTube 21.49.127, TikTok 47.4.3, Chrome 158, активный сторонни�
 ├── dist/
 │   ├── StopScrolling-1.0.0.apk
 │   ├── StopScrolling-1.1.apk
+│   ├── StopScrolling-1.2.apk
 │   └── SHA256SUMS.txt
 ├── docs/
 │   ├── PRIVACY.md
 │   ├── RELEASING.md
 │   ├── RELEASE_NOTES_1.0.0.md
 │   ├── RELEASE_NOTES_1.1.md
+│   ├── RELEASE_NOTES_1.2.md
 │   ├── TESTING.md
 │   └── screenshots/
 └── Android/StopScrolling/

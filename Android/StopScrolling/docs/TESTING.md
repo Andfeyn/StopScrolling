@@ -2,15 +2,14 @@
 
 Date: 2026-12-14  
 Device: Samsung Galaxy A34 5G, Android 17 / API 37  
-Build: `com.stopscrolling` 1.1 (versionCode 2), minSdk 26, targetSdk 37  
+Build: `com.stopscrolling` 1.2 (versionCode 3), minSdk 26, targetSdk 37  
 Apps: YouTube 21.49.127, TikTok 47.4.3, Chrome 158.0.8127.107  
 Network: Wi-Fi; a third-party VPN (VLESS/Hysteria2) was active.
 No root, no unlocked bootloader.
 
-The blocking scenarios below were verified on 1.0.0. The 1.1 change is a
-settings switch around the existing block paths; the 1.1 build, unit tests and
-lint pass, but the switch itself could not be re-tested on the physical device
-because it was disconnected during this update.
+Scenarios 1–12 were verified on 1.0.0. The 1.1 message switch and the 1.2
+FULL OPTIMIZER switch were verified additionally on the same physical device
+(2026-12-14).
 
 ## Automated checks
 
@@ -192,13 +191,32 @@ at block time:
 - Changing the switch while an overlay is visible dismisses the overlay through
   the service preference listener.
 
-The 1.1 build, unit tests and lint pass. A full device interaction test of the
-switch was not possible because the test phone was disconnected.
+The 1.1 message switch was verified on the device: with it off, opening YouTube
+with FULL OPTIMIZER enabled returned to the launcher without any overlay or
+toast. The normal message path still works when it is enabled.
+
+### 14. FULL OPTIMIZER (1.2)
+
+- Enabled the vertical switch next to the main button.
+- Launching the YouTube app returned to the launcher with the "FULL OPTIMIZER"
+  overlay.
+- Opening a normal YouTube watch URL in Chrome returned to the launcher with the
+  same overlay.
+- Swiping right from the home screen to Google Discover returned to the normal
+  home and showed the overlay. The accessibility tree contained
+  `com.google.android.googlequicksearchbox:id/googleapp_discover_recycler_view`.
+- Turning FULL OPTIMIZER off: YouTube opened normally, a direct Shorts link was
+  still redirected to the normal YouTube home, and Google Discover opened
+  normally.
+- Turning the main protection off resets FULL OPTIMIZER to off; it does not
+  unexpectedly reactivate YouTube blocking next time.
 
 ## Screenshots
 
 - `screenshots/main-dark.png`
 - `screenshots/main-light.png`
+- `screenshots/full-optimizer.png`
+- `screenshots/settings.png`
 - `screenshots/partial-access.png`
 
 ## Not verified

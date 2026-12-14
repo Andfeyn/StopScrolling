@@ -41,6 +41,16 @@ class BlockRulesTest {
     }
 
     @Test
+    fun `full optimizer youtube host matching does not match search queries`() {
+        assertTrue(BlockRules.containsYouTubeUrl("https://www.youtube.com/watch?v=abc"))
+        assertTrue(BlockRules.containsYouTubeUrl("m.youtube.com"))
+        assertTrue(BlockRules.containsYouTubeUrl("https://youtu.be/abc"))
+        assertFalse(BlockRules.containsYouTubeUrl("https://www.google.com/search?q=youtube.com"))
+        assertFalse(BlockRules.containsYouTubeUrl("https://notyoutube.com/watch"))
+        assertFalse(BlockRules.containsYouTubeUrl("https://youtube.com.evil.example"))
+    }
+
+    @Test
     fun `youtube shorts urls are recognized`() {
         assertTrue(BlockRules.containsShortsUrl("https://www.youtube.com/shorts/0D1tzsmf7-o"))
         assertTrue(BlockRules.containsShortsUrl("https://m.youtube.com/shorts/abc?feature=share"))

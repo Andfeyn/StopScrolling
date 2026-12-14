@@ -52,6 +52,39 @@ object AppRules {
         "com.google.android.googlequicksearchbox",
     )
 
+    /** Google app hosts the Discover feed on most launchers. */
+    val googleAppPackage: String = "com.google.android.googlequicksearchbox"
+
+    /**
+     * Launchers that can host Google Discover or a similar -1 page. The
+     * service confirms Discover by its content view ID before blocking, so
+     * this list is only a cheap pre-filter.
+     */
+    val launcherPackages: Set<String> = setOf(
+        "com.sec.android.app.launcher",
+        "com.google.android.apps.nexuslauncher",
+        "com.android.launcher3",
+        "com.oneplus.launcher",
+        "net.oneplus.launcher",
+        "com.miui.home",
+        "com.oppo.launcher",
+        "com.realme.launcher",
+        "com.bbk.launcher2",
+        "com.huawei.android.launcher",
+        "com.teslacoilsw.launcher",
+        "app.lawnchair",
+        "ch.deletescape.lawnchair.plah",
+    )
+
+    fun isGoogleAppPackage(packageName: String?): Boolean =
+        packageName == googleAppPackage
+
+    fun isLauncherPackage(packageName: String?): Boolean =
+        packageName != null && packageName in launcherPackages
+
+    fun isDiscoverSurfacePackage(packageName: String?): Boolean =
+        isGoogleAppPackage(packageName) || isLauncherPackage(packageName)
+
     fun isTikTokPackage(packageName: String?): Boolean =
         packageName != null && packageName in tiktokPackages
 

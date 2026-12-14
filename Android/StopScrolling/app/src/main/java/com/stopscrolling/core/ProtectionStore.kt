@@ -16,6 +16,7 @@ object ProtectionStore {
     private const val KEY_ONBOARDED = "onboarding_seen"
     private const val KEY_LAST_ACCESSIBILITY_WARNING = "last_accessibility_warning"
     private const val KEY_SHOW_BLOCK_MESSAGE = "show_block_message"
+    private const val KEY_FULL_OPTIMIZER = "full_optimizer"
 
     fun prefs(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -43,6 +44,18 @@ object ProtectionStore {
 
     fun setShowBlockMessage(context: Context, show: Boolean) {
         prefs(context).edit().putBoolean(KEY_SHOW_BLOCK_MESSAGE, show).apply()
+    }
+
+    /**
+     * FULL OPTIMIZER is a stricter mode that blocks the whole YouTube app and
+     * website, plus the Google Discover feed. It only takes effect while the
+     * main protection toggle is enabled.
+     */
+    fun isFullOptimizerEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_FULL_OPTIMIZER, false)
+
+    fun setFullOptimizerEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_FULL_OPTIMIZER, enabled).apply()
     }
 
     fun shouldShowAccessibilityWarning(context: Context): Boolean {

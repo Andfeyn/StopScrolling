@@ -55,6 +55,7 @@ class ProtectionAccessibilityService : AccessibilityService() {
 
     private var lastScanAt = 0L
     private var lastTikTokBlockAt = 0L
+    private var lastFullBlockAt = 0L
     private var lastShortsAt = 0L
     private var lastBrowserShortsAt = 0L
     private var lastBrowserScanAt = 0L
@@ -111,10 +112,22 @@ class ProtectionAccessibilityService : AccessibilityService() {
         if (!isWindowState && now - lastScanAt < SCAN_THROTTLE_MS) return
         lastScanAt = now
 
+        val fullOptimizer = ProtectionStore.isFullOptimizerEnabled(this)
         when {
             AppRules.isTikTokPackage(packageName) -> blockTikTok()
             AppRules.isYouTubePackage(packageName) -> {
-                if (isShortsOpen(packageName)) redirectFromYouTube(packageName)
+                if (fullOptimizer) {
+                    blockFullOptimizer()
+                } else if (isShortsOpen(packageName)) {
+                    redirectFromYouTube(packageName)
+                }
+            }
+            AppRules.isDiscoverSurfacePackage(packageName) -> {
+                if (fullOptimizer && isGoogleDiscoverOpen()) {
+                    blockFullOptimizer()
+                } else if (AppRules.isBrowserPackage(packageName)) {
+                    inspectBrowser(packageName)
+                }
             }
             AppRules.isBrowserPackage(packageName) -> inspectBrowser(packageName)
         }
@@ -150,10 +163,22 @@ class ProtectionAccessibilityService : AccessibilityService() {
         val root = runCatching { rootInActiveWindow }.getOrNull() ?: return
         val packageName = root.packageName?.toString() ?: return
         if (packageName == this.packageName) return
+        val fullOptimizer = ProtectionStore.isFullOptimizerEnabled(this)
         when {
             AppRules.isTikTokPackage(packageName) -> blockTikTok()
             AppRules.isYouTubePackage(packageName) -> {
-                if (isShortsOpen(packageName)) redirectFromYouTube(packageName)
+                if (fullOptimizer) {
+                    blockFullOptimizer()
+                } else if (isShortsOpen(packageName)) {
+                    redirectFromYouTube(packageName)
+                }
+            }
+            AppRules.isDiscoverSurfacePackage(packageName) -> {
+                if (fullOptimizer && isGoogleDiscoverOpen()) {
+                    blockFullOptimizer()
+                } else if (AppRules.isBrowserPackage(packageName)) {
+                    inspectBrowser(packageName)
+                }
             }
             AppRules.isBrowserPackage(packageName) -> inspectBrowser(packageName)
         }
@@ -168,7 +193,7 @@ class ProtectionAccessibilityService : AccessibilityService() {
         if (now - lastTikTokBlockAt < TIKTOK_DEBOUNCE_MS) return
         lastTikTokBlockAt = now
         Log.i(TAG, "TikTok block triggered by app package")
-        leaveAppAndShowBlock()
+        leaveAppAndShowBlock(R.string.overlay_tiktok_title, R.string.overlay_tiktok_message)
     }
 
     private fun blockBrowserTikTok() {
@@ -176,20 +201,28 @@ class ProtectionAccessibilityService : AccessibilityService() {
         if (now - lastTikTokBlockAt < TIKTOK_DEBOUNCE_MS) return
         lastTikTokBlockAt = now
         Log.i(TAG, "TikTok block triggered by browser")
-        leaveAppAndShowBlock()
+        leaveAppAndShowBlock(R.string.overlay_tiktok_title, R.string.overlay_tiktok_message)
+    }
+
+    private fun blockFullOptimizer() {
+        val now = SystemClock.uptimeMillis()
+        if (now - lastFullBlockAt < FULL_BLOCK_DEBOUNCE_MS) return
+        lastFullBlockAt = now
+        Log.i(TAG, "FULL OPTIMIZER block triggered")
+        leaveAppAndShowBlock(R.string.overlay_full_title, R.string.overlay_full_message)
     }
 
     /**
      * Back first closes an active player (which could otherwise enter
      * picture-in-picture), then Home leaves the task. The explanation is shown
-     * over the launcher, so no TikTok frame stays visible.
+     * over the launcher, so no blocked frame stays visible.
      */
-    private fun leaveAppAndShowBlock() {
+    private fun leaveAppAndShowBlock(titleRes: Int, messageRes: Int) {
         performGlobalAction(GLOBAL_ACTION_BACK)
         handler.postDelayed({
             performGlobalAction(GLOBAL_ACTION_HOME)
             if (ProtectionStore.shouldShowBlockMessage(this)) {
-                handler.postDelayed({ showBlockOverlay() }, 140L)
+                handler.postDelayed({ showBlockOverlay(titleRes, messageRes) }, 140L)
             }
         }, 120L)
     }
@@ -347,6 +380,10 @@ class ProtectionAccessibilityService : AccessibilityService() {
         val root = runCatching { rootInActiveWindow }.getOrNull() ?: return
         if (root.packageName?.toString() != browserPackage) return
         val url = findAddressBarUrl(root) ?: return
+        if (ProtectionStore.isFullOptimizerEnabled(this) && BlockRules.containsYouTubeUrl(url)) {
+            blockFullOptimizer()
+            return
+        }
         if (BlockRules.containsTikTokUrl(url)) {
             blockBrowserTikTok()
             return
@@ -354,6 +391,25 @@ class ProtectionAccessibilityService : AccessibilityService() {
         if (BlockRules.containsShortsUrl(url)) {
             redirectBrowserShorts(browserPackage, url)
         }
+    }
+
+    /**
+     * Google Discover is rendered inside the Google app and appears as a
+     * launcher page on Samsung/Pixel devices. Its unique recycler ID lets us
+     * block only the Discover feed, not the Google search app itself.
+     */
+    private fun isGoogleDiscoverOpen(): Boolean {
+        val root = runCatching { rootInActiveWindow }.getOrNull() ?: return false
+        val nodes = runCatching {
+            root.findAccessibilityNodeInfosByViewId(
+                "${AppRules.googleAppPackage}:id/googleapp_discover_recycler_view",
+            )
+        }.getOrNull() ?: return false
+        val detected = nodes.any { node ->
+            runCatching { node.isVisibleToUser }.getOrDefault(false)
+        }
+        if (detected) Log.i(TAG, "Google Discover detected")
+        return detected
     }
 
     /**
@@ -371,7 +427,7 @@ class ProtectionAccessibilityService : AccessibilityService() {
                 val text = node.text?.toString()?.trim()
                     ?: node.contentDescription?.toString()?.trim()
                 if (!text.isNullOrBlank() &&
-                    (BlockRules.containsTikTokUrl(text) || BlockRules.containsShortsUrl(text))
+                    (text.contains("://") || text.contains('.'))
                 ) {
                     return text
                 }
@@ -434,13 +490,13 @@ class ProtectionAccessibilityService : AccessibilityService() {
     // Blocking overlay
     // ---------------------------------------------------------------------
 
-    private fun showBlockOverlay() {
+    private fun showBlockOverlay(titleRes: Int, messageRes: Int) {
         if (!ProtectionStore.isEnabled(this) || overlay != null) return
         val themed = ContextThemeWrapper(this, R.style.Theme_StopScrolling_Overlay)
         val binding = ViewBlockOverlayBinding.inflate(LayoutInflater.from(themed))
         val root = binding.root
-        binding.overlayTitle.setText(R.string.overlay_tiktok_title)
-        binding.overlayMessage.setText(R.string.overlay_tiktok_message)
+        binding.overlayTitle.setText(titleRes)
+        binding.overlayMessage.setText(messageRes)
         binding.overlayIcon.setImageResource(R.drawable.ic_shield_check)
         binding.overlayIcon.imageTintList =
             android.content.res.ColorStateList.valueOf(getColor(R.color.overlay_accent))
@@ -514,7 +570,7 @@ class ProtectionAccessibilityService : AccessibilityService() {
         root.animate().alpha(1f).setDuration(180L).start()
         binding.overlayCard.animate().translationY(0f).setDuration(240L).start()
         root.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        root.announceForAccessibility(getString(R.string.overlay_tiktok_title))
+        root.announceForAccessibility(getString(titleRes))
 
         val dismissRunnable = Runnable {
             dismissBlockOverlay()
@@ -538,6 +594,7 @@ class ProtectionAccessibilityService : AccessibilityService() {
         private const val SCAN_THROTTLE_MS = 700L
         private const val BROWSER_SCAN_THROTTLE_MS = 1_200L
         private const val TIKTOK_DEBOUNCE_MS = 2_500L
+        private const val FULL_BLOCK_DEBOUNCE_MS = 2_500L
         private const val SHORTS_DEBOUNCE_MS = 4_500L
         private const val BROWSER_DEBOUNCE_MS = 6_000L
         private const val SAME_URL_COOLDOWN_MS = 15_000L

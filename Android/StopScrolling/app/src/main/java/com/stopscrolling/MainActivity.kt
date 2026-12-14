@@ -41,10 +41,16 @@ class MainActivity : AppCompatActivity() {
         applyInsetsAndBars()
 
         binding.protectionButton.setOnClickListener { onProtectionButtonClicked() }
+        binding.optimizerToggle.setOnClickListener { onOptimizerToggleClicked() }
         binding.settingsButton.setOnClickListener { openSettings() }
         binding.warningAction.setOnClickListener { openSettings() }
 
         binding.protectionButton.setActive(ProtectionStore.isEnabled(this), animate = false)
+        binding.optimizerToggle.setActive(
+            ProtectionStore.isEnabled(this) && ProtectionStore.isFullOptimizerEnabled(this),
+            animate = false,
+        )
+        binding.optimizerToggle.setAvailable(ProtectionStore.isEnabled(this))
         refreshStatus()
         playEntranceAnimation()
         handler.postDelayed({ maybeShowOnboarding() }, 450L)
@@ -103,6 +109,25 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun onOptimizerToggleClicked() {
+        if (!ProtectionStore.isEnabled(this)) {
+            Snackbar.make(
+                binding.root,
+                R.string.optimizer_requires_protection,
+                Snackbar.LENGTH_SHORT,
+            ).show()
+            return
+        }
+        val enabled = !ProtectionStore.isFullOptimizerEnabled(this)
+        ProtectionStore.setFullOptimizerEnabled(this, enabled)
+        refreshStatus()
+        Snackbar.make(
+            binding.root,
+            if (enabled) R.string.optimizer_enabled else R.string.optimizer_disabled,
+            Snackbar.LENGTH_SHORT,
+        ).show()
+    }
+
     private fun enableProtection() {
         ProtectionStore.setEnabled(this, true)
         binding.protectionButton.setActive(true, animate = true)
@@ -123,6 +148,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun disableProtection() {
         ProtectionStore.setEnabled(this, false)
+        // Turning the main switch off returns the whole app to its normal
+        // state; FULL OPTIMIZER must not silently reactivate later.
+        ProtectionStore.setFullOptimizerEnabled(this, false)
         ProtectionAccessibilityService.instance?.dismissBlockOverlay()
         binding.protectionButton.setActive(false, animate = true)
         refreshStatus()
@@ -131,9 +159,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshStatus(): ProtectionSnapshot {
         val snapshot = ProtectionStatus.snapshot(this)
+        val fullOptimizer = snapshot.enabled && ProtectionStore.isFullOptimizerEnabled(this)
         if (binding.protectionButton.isActive != snapshot.enabled) {
             binding.protectionButton.setActive(snapshot.enabled, animate = true)
         }
+        binding.optimizerToggle.setAvailable(snapshot.enabled)
+        binding.optimizerToggle.setActive(fullOptimizer, animate = true)
 
         when {
             !snapshot.enabled -> {
@@ -142,7 +173,9 @@ class MainActivity : AppCompatActivity() {
             }
             snapshot.fullProtection -> {
                 binding.statusTitle.setText(R.string.status_on)
-                binding.statusSubtitle.setText(R.string.status_on_sub)
+                binding.statusSubtitle.setText(
+                    if (fullOptimizer) R.string.status_on_full_sub else R.string.status_on_sub,
+                )
             }
             else -> {
                 binding.statusTitle.setText(R.string.status_partial)

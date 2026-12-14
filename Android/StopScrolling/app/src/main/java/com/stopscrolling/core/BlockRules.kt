@@ -98,6 +98,23 @@ object BlockRules {
         return tiktokUrlRegex.containsMatchIn(normalized)
     }
 
+    /** Used by FULL OPTIMIZER to block the whole YouTube website, not only Shorts. */
+    fun containsYouTubeUrl(text: String?): Boolean {
+        if (text.isNullOrBlank()) return false
+        val normalized = normalizeText(text)
+        val uri = parseUri(normalized)
+        if (uri?.host != null) return isYouTubeHost(uri.host)
+        val hostCandidate = normalized
+            .removePrefix("https://")
+            .removePrefix("http://")
+            .substringBefore('/')
+            .substringBefore('?')
+            .substringBefore('#')
+            .substringBefore(':')
+            .trim()
+        return isYouTubeHost(hostCandidate)
+    }
+
     /** Used for the browser URL bar and accessibility event text. */
     fun containsShortsUrl(text: String?): Boolean {
         if (text.isNullOrBlank()) return false
