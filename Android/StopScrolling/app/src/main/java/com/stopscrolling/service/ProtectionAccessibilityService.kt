@@ -63,11 +63,17 @@ class ProtectionAccessibilityService : AccessibilityService() {
     private var listeningToPreferences = false
 
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key != "protection_enabled") return@OnSharedPreferenceChangeListener
-        if (!ProtectionStore.isEnabled(this)) {
-            dismissBlockOverlay()
-        } else {
-            handler.postDelayed({ reevaluateForeground() }, 450L)
+        when (key) {
+            "protection_enabled" -> {
+                if (!ProtectionStore.isEnabled(this)) {
+                    dismissBlockOverlay()
+                } else {
+                    handler.postDelayed({ reevaluateForeground() }, 450L)
+                }
+            }
+            "show_block_message" -> {
+                if (!ProtectionStore.shouldShowBlockMessage(this)) dismissBlockOverlay()
+            }
         }
     }
 
@@ -182,7 +188,9 @@ class ProtectionAccessibilityService : AccessibilityService() {
         performGlobalAction(GLOBAL_ACTION_BACK)
         handler.postDelayed({
             performGlobalAction(GLOBAL_ACTION_HOME)
-            handler.postDelayed({ showBlockOverlay() }, 140L)
+            if (ProtectionStore.shouldShowBlockMessage(this)) {
+                handler.postDelayed({ showBlockOverlay() }, 140L)
+            }
         }, 120L)
     }
 
@@ -277,7 +285,9 @@ class ProtectionAccessibilityService : AccessibilityService() {
         lastShortsAt = now
         redirectUntil = now + REDIRECT_GRACE_MS
         Log.i(TAG, "Redirecting from YouTube Shorts")
-        Toast.makeText(this, R.string.toast_shorts_redirect, Toast.LENGTH_SHORT).show()
+        if (ProtectionStore.shouldShowBlockMessage(this)) {
+            Toast.makeText(this, R.string.toast_shorts_redirect, Toast.LENGTH_SHORT).show()
+        }
 
         // Start a clean YouTube task without pressing Home first. Pressing Home
         // while a Short is playing can put YouTube into picture-in-picture, which
@@ -394,7 +404,9 @@ class ProtectionAccessibilityService : AccessibilityService() {
         lastRedirectedShortsUrl = blockedUrl
         redirectUntil = now + REDIRECT_GRACE_MS
         Log.i(TAG, "Redirecting browser Shorts: $blockedUrl")
-        Toast.makeText(this, R.string.toast_shorts_redirect, Toast.LENGTH_SHORT).show()
+        if (ProtectionStore.shouldShowBlockMessage(this)) {
+            Toast.makeText(this, R.string.toast_shorts_redirect, Toast.LENGTH_SHORT).show()
+        }
 
         val normal = Intent(Intent.ACTION_VIEW, Uri.parse("https://m.youtube.com/"))
             .setPackage(browserPackage)

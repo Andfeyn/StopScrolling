@@ -15,6 +15,7 @@ object ProtectionStore {
     private const val KEY_ENABLED = "protection_enabled"
     private const val KEY_ONBOARDED = "onboarding_seen"
     private const val KEY_LAST_ACCESSIBILITY_WARNING = "last_accessibility_warning"
+    private const val KEY_SHOW_BLOCK_MESSAGE = "show_block_message"
 
     fun prefs(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -30,6 +31,18 @@ object ProtectionStore {
 
     fun setOnboardingSeen(context: Context) {
         prefs(context).edit().putBoolean(KEY_ONBOARDED, true).apply()
+    }
+
+    /**
+     * When disabled, TikTok and Shorts are still blocked, but the service
+     * skips the explanation overlay and the redirect toast. This is useful for
+     * users who want an immediate, silent exit.
+     */
+    fun shouldShowBlockMessage(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SHOW_BLOCK_MESSAGE, true)
+
+    fun setShowBlockMessage(context: Context, show: Boolean) {
+        prefs(context).edit().putBoolean(KEY_SHOW_BLOCK_MESSAGE, show).apply()
     }
 
     fun shouldShowAccessibilityWarning(context: Context): Boolean {

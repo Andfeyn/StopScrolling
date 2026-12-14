@@ -1,5 +1,9 @@
 # Stop Scrolling
 
+[![Android CI](https://github.com/Andfeyn/StopScrolling/actions/workflows/android.yml/badge.svg)](https://github.com/Andfeyn/StopScrolling/actions/workflows/android.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![No Internet permission](https://img.shields.io/badge/network-none-0B9F6E)](docs/PRIVACY.md)
+
 Android-приложение, которое убирает TikTok и YouTube Shorts, не трогая обычный YouTube.
 Минималистичный Material 3-интерфейс, тёмная и светлая темы, без root и без VPN.
 Минимум Android 8.0 (API 26), targetSdk 37.
@@ -22,15 +26,24 @@ Android-приложение, которое убирает TikTok и YouTube Sh
 - Сохранение состояния после перезагрузки.
 - Проверка разрешений и понятная инструкция по включению.
 - Тёмная/светлая тема, адаптивная вёрстка, работа на небольших экранах.
+- Настройка «Сообщение при блокировке»: можно отключить объяснение и тосты,
+  чтобы TikTok и Shorts закрывались сразу и молча.
 - Ноль сетевых разрешений: приложение вообще не имеет доступа в интернет.
+
+## Что нового в 1.1
+
+- Добавлен переключатель **«Сообщение при блокировке»**.
+- Если он выключен, TikTok сразу закрывается без полноэкранного объяснения,
+  а YouTube Shorts перенаправляются на обычный YouTube без тоста.
+- Настройка сохраняется между запусками и перезагрузкой.
 
 | Тёмная тема | Светлая тема |
 |---|---|
 | ![Тёмная тема](Android/StopScrolling/docs/screenshots/main-dark.png) | ![Светлая тема](Android/StopScrolling/docs/screenshots/main-light.png) |
 
-| Настройки | Частичная защита |
-|---|---|
-| ![Настройки](Android/StopScrolling/docs/screenshots/settings.png) | ![Нет доступа к экрану](Android/StopScrolling/docs/screenshots/partial-access.png) |
+| Частичная защита |
+|---|
+| ![Нет доступа к экрану](Android/StopScrolling/docs/screenshots/partial-access.png) |
 
 ## Важно: почему приложение не использует VPN
 
@@ -88,14 +101,15 @@ Yandex Browser, Vivaldi, Chromium и ряд других. Адрес читае�
 
 ## Скачать
 
-Готовый APK: [`dist/StopScrolling-1.0.0.apk`](dist/StopScrolling-1.0.0.apk)
-(1,39 МБ, release-сборка, подпись debug-ключом для установки без Play Store).
+Готовый APK: [`dist/StopScrolling-1.1.apk`](dist/StopScrolling-1.1.apk)
+(1,40 МБ, release-сборка, подпись debug-ключом для установки без Play Store).
+Также доступен в [GitHub Releases](https://github.com/Andfeyn/StopScrolling/releases/latest).
 
-SHA-256: `D36833BF71D71E39A5ABA87E4C4D833371373163A3AF03FAAA7CF321B7F75628`
+SHA-256: `D586420136BA622AB8859D9062D7BFFB43BEAC97C1F4B57EC721C5C47FBEA272`
 (файл [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt))
 
 ```bash
-adb install -r dist/StopScrolling-1.0.0.apk
+adb install -r dist/StopScrolling-1.1.apk
 ```
 
 1. Откройте Stop Scrolling.
@@ -178,6 +192,7 @@ YouTube 21.49.127, TikTok 47.4.3, Chrome 158, активный сторонни�
 | 10 | Фоновая работа | ✅ Событийная служба, 0 % CPU в простое, без wakelock |
 | 11 | Память | ✅ ≈44 МБ PSS в простое после сворачивания |
 | 12 | Сторонний VPN | ✅ YouTube работает, локальный VPN приложения отсутствует |
+| 13 | Тихая блокировка | ✅ Переключатель добавлен; сборка и lint проходят |
 
 Подробные логи и методика: [`Android/StopScrolling/docs/TESTING.md`](Android/StopScrolling/docs/TESTING.md).
 
@@ -219,11 +234,13 @@ YouTube 21.49.127, TikTok 47.4.3, Chrome 158, активный сторонни�
 │       └── release.yml
 ├── dist/
 │   ├── StopScrolling-1.0.0.apk
+│   ├── StopScrolling-1.1.apk
 │   └── SHA256SUMS.txt
 ├── docs/
 │   ├── PRIVACY.md
 │   ├── RELEASING.md
 │   ├── RELEASE_NOTES_1.0.0.md
+│   ├── RELEASE_NOTES_1.1.md
 │   ├── TESTING.md
 │   └── screenshots/
 └── Android/StopScrolling/

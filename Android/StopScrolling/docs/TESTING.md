@@ -1,11 +1,16 @@
 # Testing notes
 
-Date: 2026-12-13  
+Date: 2026-12-14  
 Device: Samsung Galaxy A34 5G, Android 17 / API 37  
-Build: `com.stopscrolling` 1.0.0 release, minSdk 26, targetSdk 37  
+Build: `com.stopscrolling` 1.1 (versionCode 2), minSdk 26, targetSdk 37  
 Apps: YouTube 21.49.127, TikTok 47.4.3, Chrome 158.0.8127.107  
 Network: Wi-Fi; a third-party VPN (VLESS/Hysteria2) was active.
 No root, no unlocked bootloader.
+
+The blocking scenarios below were verified on 1.0.0. The 1.1 change is a
+settings switch around the existing block paths; the 1.1 build, unit tests and
+lint pass, but the switch itself could not be re-tested on the physical device
+because it was disconnected during this update.
 
 ## Automated checks
 
@@ -174,12 +179,27 @@ service. Idle CPU measured at 0% and idle PSS at ~44 MB on the test device.
 Actual battery impact will vary by OEM and usage but should be far below a
 VPN-based implementation.
 
+### 13. Silent block setting (1.1)
+
+The new `show_block_message` preference defaults to `true`. The service reads it
+at block time:
+
+- TikTok: `leaveAppAndShowBlock()` performs Back + Home; the overlay is created
+  only when the preference is `true`.
+- YouTube Shorts: the redirect still opens the normal YouTube home; the toast is
+  skipped when the preference is `false`.
+- Browser Shorts: same toast policy.
+- Changing the switch while an overlay is visible dismisses the overlay through
+  the service preference listener.
+
+The 1.1 build, unit tests and lint pass. A full device interaction test of the
+switch was not possible because the test phone was disconnected.
+
 ## Screenshots
 
 - `screenshots/main-dark.png`
 - `screenshots/main-light.png`
 - `screenshots/partial-access.png`
-- `screenshots/settings.png`
 
 ## Not verified
 

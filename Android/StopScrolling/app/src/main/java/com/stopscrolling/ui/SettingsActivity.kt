@@ -32,6 +32,19 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.toolbar.setNavigationOnClickListener { finish() }
         binding.accessibilityRow.setOnClickListener { showAccessibilityExplanation() }
+        binding.messageSwitch.isChecked = ProtectionStore.shouldShowBlockMessage(this)
+        binding.messageSwitch.setOnCheckedChangeListener { _, checked ->
+            val previous = ProtectionStore.shouldShowBlockMessage(this)
+            ProtectionStore.setShowBlockMessage(this, checked)
+            if (previous != checked) {
+                Snackbar.make(
+                    binding.root,
+                    if (checked) R.string.block_message_enabled else R.string.block_message_disabled,
+                    Snackbar.LENGTH_SHORT,
+                ).show()
+            }
+        }
+        binding.messageRow.setOnClickListener { binding.messageSwitch.toggle() }
         binding.versionText.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
         refresh()
 
@@ -63,6 +76,7 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun refresh() {
         val snapshot = ProtectionStatus.snapshot(this)
+        binding.messageSwitch.isChecked = ProtectionStore.shouldShowBlockMessage(this)
         when {
             !snapshot.enabled -> {
                 binding.settingsStatusTitle.setText(R.string.protection_off)

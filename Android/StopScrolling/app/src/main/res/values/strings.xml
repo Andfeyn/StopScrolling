@@ -62,6 +62,7 @@
     <string name="accessibility_enabled">Доступ к экрану включён</string>
 
     <string name="section_permissions">Разрешение</string>
+    <string name="section_behavior">Поведение</string>
     <string name="section_blocked">Что блокируется</string>
     <string name="section_why_no_vpn">Почему без VPN</string>
     <string name="section_how">Как это работает</string>
@@ -102,6 +103,10 @@
     <string name="toast_browser_unavailable">Не удалось открыть браузер</string>
 
     <string name="settings_title">Настройки</string>
+    <string name="block_message_title">Сообщение при блокировке</string>
+    <string name="block_message_sub">Показывать объяснение, когда TikTok или Shorts закрываются</string>
+    <string name="block_message_enabled">Сообщение включено</string>
+    <string name="block_message_disabled">Сообщение выключено — блокировка без объяснения</string>
     <string name="status_summary_on">Защита включена и работает в фоне</string>
     <string name="status_summary_partial">Защита работает не полностью</string>
     <string name="status_summary_off">Защита выключена</string>
